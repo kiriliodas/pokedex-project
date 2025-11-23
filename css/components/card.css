@@ -1,0 +1,74 @@
+#pokemon-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.pokemon-card {
+  background-color: white;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.pokemon-card:hover {
+  transform: scale(1.05);
+}
+
+.pokemon-card img {
+  width: 100px;
+  height: 100px;
+}
+
+.pokemon-card h3 {
+    margin: 10px 0 0;
+    text-transform: capitalize;
+}
+
+.pokemon-card.placeholder {
+  background-color: #f0f0f0;
+  cursor: default;
+  pointer-events: none;
+}
+
+.pokemon-card.placeholder:hover {
+  transform: none;
+}
+
+.pokemon-card .placeholder-content {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 10px auto;
+  background-color: #e0e0e0;
+  border-radius: 50%;
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+.page-loading-message {
+    text-align: center;
+    font-size: 1.2em;
+    color: #555;
+    grid-column: 1 / -1; /* Make it span all columns in the grid */
+    padding: 20px;
+}
+
+.page-loading-message::after {
+    content: '.';
+    animation: dots 1.5s steps(5, end) infinite;
+}
+
+@keyframes pulse {
+  0% { background-color: #e0e0e0; }
+  50% { background-color: #d0d0d0; }
+  100% { background-color: #e0e0e0; }
+}
+
+@keyframes dots {
+    0%, 20% { color: rgba(0,0,0,0); text-shadow: .25em 0 0 rgba(0,0,0,0), .5em 0 0 rgba(0,0,0,0); }
+    40% { color: #555; text-shadow: .25em 0 0 rgba(0,0,0,0), .5em 0 0 rgba(0,0,0,0); }
+    60% { text-shadow: .25em 0 0 #555, .5em 0 0 rgba(0,0,0,0); }
+    80%, 100% { text-shadow: .25em 0 0 #555, .5em 0 0 #555; }
+}

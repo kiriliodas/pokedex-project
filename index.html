@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PokéDex</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>PokéDex</h1>
+      <div class="search-container">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search by name or type..."
+        />
+      </div>
+      <div class="filter-container">
+        <select id="typeFilter">
+          <option value="all">All Types</option>
+        </select>
+      </div>
+      <div class="sort-container">
+        <select id="sortSelect">
+          <option value="id-asc">Sort by ID (Lowest)</option>
+          <option value="id-desc">Sort by ID (Highest)</option>
+          <option value="name-asc">Sort by Name (A-Z)</option>
+          <option value="name-desc">Sort by Name (Z-A)</option>
+        </select>
+      </div>
+    </header>
+    <main id="pokemon-container">
+      <div class="loader-container">
+        <div class="pokeball-loader"></div>
+        <p class="loading-message">Catching 'em all...</p>
+      </div>
+    </main>
+    <div class="pagination">
+      <button id="firstBtn">&laquo; First</button>
+      <button id="prevBtn">&lt; Prev</button>
+      <div class="page-numbers">
+        <span id="currentPageDisplay"></span>
+      </div>
+      <button id="nextBtn">Next &gt;</button>
+      <button id="lastBtn">Last &raquo;</button>
+    </div>
+    <div id="pokemon-modal" class="modal">
+      <div class="modal-content">
+        <span class="close-button">&times;</span>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
